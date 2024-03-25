@@ -1,14 +1,15 @@
 # Bienvenida a NUWE Cloud Tasker
 
-Bienvenidos al repositorio del proyecto NUWE Cloud Tasker. Este sistema está diseñado para...
+Bienvenidos al repositorio del proyecto NUWE Cloud Tasker. Este sistema está diseñado para orquestar la inicializacion y construccion de una arquitectura en AWS usando terraform como herramient de IaC (Infrastructure as Code)
 
 ## Objetivos del sistema
 
-El NUWE Cloud Tasker tiene como objetivo...
+El NUWE Cloud Tasker tiene como objetivo la creacion de una TaskAPI con dos endpoints:
+- POST /createtask -> El cual creara una task y la almacenara en DynamoDB, la task ira compuesta por 2 parametros (task_name, cron_expression) y un ID unico, ejecutando la lambda createScheduledTask
 
-## Arquitectura general
+- GET /listtask -> El cual listara todas las tasks creadas mediante el metodo POST, ejecutando la lambda listScheduledTask 
 
-(Aquí podría ir un diagrama de la arquitectura si es necesario)
+De manera paralela se ejecutara mediante un EventBridge la creacion de unas tasks unicas cada minuto, dicha tarea se realizara con la lambda llamada executeScheduledTask
 
 ---
 
@@ -42,6 +43,8 @@ aws configure
 ```sh
 localstack start
 ```
+
+---
 
 ### Configuración del Proyecto
 Sigue estos pasos para configurar tu entorno de desarrollo.
@@ -82,6 +85,8 @@ Para destruir la infraestructura, asegúrate de que comprendes las consecuencias
 ```sh
 terraform destroy
 ```
+
+---
 
 ### Uso de LocalStack para Simulación Local
 Servicios de AWS en LocalStack
